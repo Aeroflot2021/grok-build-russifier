@@ -1,5 +1,11 @@
 # Grok Build на русском
 
+[![Release](https://img.shields.io/github/v/release/Aeroflot2021/grok-build-russifier?label=release)](https://github.com/Aeroflot2021/grok-build-russifier/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-blue)
+
+**[Сайт проекта →](https://aeroflot2021.github.io/grok-build-russifier/)** · **[Скачать v1.0.0](https://github.com/Aeroflot2021/grok-build-russifier/releases/tag/v1.0.0)**
+
 Полная русификация интерфейса **Grok Build** — приложения на базе Cursor от xAI.
 
 Это не расширение и не языковой пакет IDE: переводятся само приложение, его меню,

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aeroflot2021.github.io/grok-build-russifier/sitemap.xml
