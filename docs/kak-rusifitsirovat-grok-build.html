@@ -84,7 +84,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:10px}
 
 <h2 id="steps">Установка за три шага</h2>
 <h3>Шаг 1. Скачайте релиз</h3>
-<p>Откройте <a href="https://github.com/Aeroflot2021/grok-build-russifier/releases/latest">последний релиз</a> и скачайте <code>grok-build-russifier-1.0.0.zip</code> (около 560 КБ). Распакуйте в любую постоянную папку, например <code>C:\Tools\grok-build-russifier</code>.</p>
+<p>Откройте <a href="https://github.com/Aeroflot2021/grok-build-russifier/releases/latest">последний релиз</a> и скачайте <code>grok-build-russifier-1.0.1.zip</code> (около 560 КБ). Распакуйте в любую постоянную папку, например <code>C:\Tools\grok-build-russifier</code>.</p>
 <h3>Шаг 2. Запустите установщик</h3>
 <p>Дважды кликните <code>Запустить.py</code> или выполните в терминале:</p>
 <pre><code>python "C:\Tools\grok-build-russifier\Запустить.py"</code></pre>
@@ -114,6 +114,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:10px}
 <li>проект открытый, MIT; исходники установщика лежат в репозитории;</li>
 <li>никакие данные не отправляются в сеть;</li>
 <li>резервная копия создаётся автоматически перед первым изменением;</li>
+<li>закрывается только Grok Build из найденной папки: другие установки Cursor не затрагиваются;</li>
+<li>перед закрытием сохраните несохранённые данные — восстановить их установщик не сможет;</li>
 <li>после обновления Grok Build translation может слететь — просто запустите установку снова;</li>
 <li>это community-проект, не связанный с xAI или Anysphere.</li>
 </ul>

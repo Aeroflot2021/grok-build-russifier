@@ -6,7 +6,7 @@
 
 ![Grok Build на русском](docs/og.png)
 
-**[Сайт проекта →](https://aeroflot2021.github.io/grok-build-russifier/)** · **[Инструкция](https://aeroflot2021.github.io/grok-build-russifier/kak-rusifitsirovat-grok-build.html)** · **[Скачать v1.0.0](https://github.com/Aeroflot2021/grok-build-russifier/releases/tag/v1.0.0)**
+**[Сайт проекта →](https://aeroflot2021.github.io/grok-build-russifier/)** · **[Инструкция](https://aeroflot2021.github.io/grok-build-russifier/kak-rusifitsirovat-grok-build.html)** · **[Скачать v1.0.0](https://github.com/Aeroflot2021/grok-build-russifier/releases/tag/v1.0.1)**
 
 Полная русификация интерфейса **Grok Build** — приложения на базе Cursor от xAI.
 
@@ -153,6 +153,11 @@ grok-build-russifier/
 - Никаких сетевых запросов: всё работает офлайн.
 - Никаких сторонних Python-пакетов: только стандартная библиотека.
 - Перед изменениями сохраняется резервная копия.
+- Установщик закрывает **только** Grok Build из найденной папки. Другие
+  установки Cursor не затрагиваются: у них одинаковое имя процесса, поэтому
+  проверяется путь к исполняемому файлу.
+- Перед закрытием Grok Build сохраните несохранённые данные — установщик не
+  может их восстановить.
 - Кнопка «Восстановить оригинал» возвращает интерфейс в исходное состояние.
 - В репозитории нет файлов Grok Build, только код русификатора и словари.
 
@@ -175,7 +180,7 @@ client (Cursor-based) on Windows 10/11. The installer is written in Python,
 applies NLS + DOM dictionaries, creates a backup, and restores the original
 interface in one click.
 
-1. Download `grok-build-russifier-1.0.0.zip` from the [latest release](https://github.com/Aeroflot2021/grok-build-russifier/releases/latest).
+1. Download `grok-build-russifier-1.0.1.zip` from the [latest release](https://github.com/Aeroflot2021/grok-build-russifier/releases/latest).
 2. Unpack and run `Запустить.py`.
 3. Press **«Установить русский»**.
 

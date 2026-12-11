@@ -14,6 +14,7 @@ License: MIT
 - Recomputes resource checksums so the client does not show a "corrupted installation" warning.
 - Creates a backup before modifying files and restores the original UI in one click.
 - Does not replace Cursor.exe, does not touch system files, and sends no data over the network.
+- Closes only the Grok Build process from the detected installation folder; other Cursor installations are left untouched.
 
 ## Requirements
 
@@ -23,7 +24,7 @@ License: MIT
 
 ## Install
 
-1. Download `grok-build-russifier-1.0.0.zip` from the latest release.
+1. Download `grok-build-russifier-1.0.1.zip` from the latest release.
 2. Unpack it into a permanent folder.
 3. Run `python "C:\Tools\grok-build-russifier\Запустить.py"`.
 4. Press "Установить русский" in the app.

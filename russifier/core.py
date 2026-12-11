@@ -144,49 +144,84 @@ def paths(app: Path) -> dict[str, Path]:
     }
 
 
-def is_running() -> bool:
+def _cursor_processes() -> list[tuple[int, str]]:
+    """Возвращает (PID, путь к exe) только для процессов Cursor.exe.
+
+    Путь нужен, чтобы не закрыть другой установленный Cursor: у Grok Build
+    и Cursor одинаковое имя процесса.
+    """
+    script = (
+        "$OutputEncoding=[Console]::OutputEncoding=[Text.Encoding]::UTF8;"
+        "Get-CimInstance Win32_Process -Filter \"Name='Cursor.exe'\" | "
+        "ForEach-Object { \"$($_.ProcessId)|$($_.ExecutablePath)\" }"
+    )
     try:
         out = subprocess.run(
-            ["tasklist", "/FI", "IMAGENAME eq Cursor.exe", "/NH"],
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
             capture_output=True,
             text=True,
-            errors="ignore",
-            timeout=8,
+            encoding="utf-8",
+            errors="replace",
+            timeout=12,
             creationflags=0x08000000,
         )
-        return "cursor.exe" in (out.stdout or "").lower()
     except Exception:
-        return False
+        return []
+    result: list[tuple[int, str]] = []
+    for line in (out.stdout or "").splitlines():
+        pid_text, sep, exe = line.strip().partition("|")
+        if sep and pid_text.isdigit() and exe:
+            result.append((int(pid_text), exe))
+    return result
 
 
-def close_app(timeout: float = 10.0) -> bool:
-    """Закрывает Grok Build. Возвращает True, если процесс завершён."""
-    if not is_running():
+def _target_pids(app: Path) -> list[int]:
+    root = os.path.normcase(os.path.abspath(str(app))) + os.sep
+    pids: list[int] = []
+    for pid, exe in _cursor_processes():
+        if os.path.normcase(os.path.abspath(exe)).startswith(root):
+            pids.append(pid)
+    return pids
+
+
+def is_running(app: Path | None = None) -> bool:
+    app = app or find_app()
+    return bool(app and _target_pids(app))
+
+
+def close_app(app: Path | None = None, timeout: float = 10.0) -> bool:
+    """Закрывает только Grok Build из найденной папки, не трогая другие Cursor."""
+    app = app or find_app()
+    if not app:
         return True
-    try:
-        subprocess.run(
-            ["taskkill", "/F", "/IM", "Cursor.exe", "/T"],
-            capture_output=True,
-            text=True,
-            errors="ignore",
-            timeout=15,
-            creationflags=0x08000000,
-        )
-    except Exception:
-        pass
+    pids = _target_pids(app)
+    if not pids:
+        return True
+    for pid in pids:
+        try:
+            subprocess.run(
+                ["taskkill", "/F", "/T", "/PID", str(pid)],
+                capture_output=True,
+                text=True,
+                errors="ignore",
+                timeout=15,
+                creationflags=0x08000000,
+            )
+        except Exception:
+            pass
     deadline = time.time() + timeout
     while time.time() < deadline:
-        if not is_running():
+        if not _target_pids(app):
             return True
         time.sleep(0.4)
-    return not is_running()
+    return not _target_pids(app)
 
 
 def launch_app(app: Path | None = None) -> bool:
     app = app or find_app()
     if not app:
         return False
-    if is_running():
+    if is_running(app):
         return True
     env = dict(os.environ)
     # Эти переменные наследуются от некоторых IDE/терминалов и ломают запуск
@@ -269,7 +304,7 @@ def status(app: Path | None = None) -> dict:
         "patched": False,
         "files_ok": False,
         "checksum_ok": False,
-        "running": is_running(),
+        "running": is_running(app) if app else False,
         "error": "",
     }
     if not app:
@@ -298,6 +333,8 @@ def install(app: Path | None = None) -> dict:
     p = paths(app)
     if not p["html"].is_file():
         raise RuntimeError("Не найден workbench.html — установка повреждена или это другая версия.")
+    if is_running(app):
+        raise RuntimeError("Grok Build запущен. Закройте его и повторите установку.")
 
     _prepare_backup(app, p["html"])
 
@@ -322,6 +359,8 @@ def restore(app: Path | None = None) -> dict:
     if not app:
         raise RuntimeError("Grok Build (Cursor) не найден на этом компьютере.")
     p = paths(app)
+    if is_running(app):
+        raise RuntimeError("Grok Build запущен. Закройте его и повторите восстановление.")
     original = BACKUPS / "workbench.original.html"
     use_backup = False
     if original.is_file():
