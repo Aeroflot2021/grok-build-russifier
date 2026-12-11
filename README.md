@@ -168,6 +168,24 @@ Grok Build, Cursor и связанные названия принадлежат
 
 ---
 
+## English
+
+Community, MIT-licensed Russian UI localization for the Grok Build desktop
+client (Cursor-based) on Windows 10/11. The installer is written in Python,
+applies NLS + DOM dictionaries, creates a backup, and restores the original
+interface in one click.
+
+1. Download `grok-build-russifier-1.0.0.zip` from the [latest release](https://github.com/Aeroflot2021/grok-build-russifier/releases/latest).
+2. Unpack and run `Запустить.py`.
+3. Press **«Установить русский»**.
+
+- [Project site](https://aeroflot2021.github.io/grok-build-russifier/)
+- [Russian installation guide](https://aeroflot2021.github.io/grok-build-russifier/kak-rusifitsirovat-grok-build.html)
+
+Not affiliated with xAI, Anysphere, or Cursor.
+
+---
+
 ## Лицензия
 
 MIT. См. [LICENSE](LICENSE).
