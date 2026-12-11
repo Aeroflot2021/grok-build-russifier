@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как русифицировать Grok Build: пошаговая инструкция (2026)</title>
+<meta name="description" content="Подробная инструкция: как установить русский язык в Grok Build на Windows, что переводится, как работает русификатор и как вернуть оригинал в один клик.">
+<link rel="canonical" href="https://aeroflot2021.github.io/grok-build-russifier/kak-rusifitsirovat-grok-build.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Как русифицировать Grok Build: пошаговая инструкция">
+<meta property="og:description" content="Установка русского интерфейса Grok Build на Windows: требования, шаги, откат и ответы на вопросы.">
+<meta property="og:url" content="https://aeroflot2021.github.io/grok-build-russifier/kak-rusifitsirovat-grok-build.html">
+<meta property="og:image" content="https://aeroflot2021.github.io/grok-build-russifier/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ff7a45'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%230b0d10' font-family='Arial' font-weight='bold'>Я</text></svg>">
+<style>
+:root{color-scheme:dark;--bg:#0b0d10;--panel:#12161c;--line:#252b35;--text:#eef1f4;--muted:#9aa4af;--accent:#ff7a45;--accent2:#ffb08a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);background:rgba(11,13,16,.9);position:sticky;top:0;backdrop-filter:blur(10px);z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.brand{font-weight:700;letter-spacing:-.02em;color:var(--text)}.brand span{color:var(--accent)}
+.nav a{font-size:14px;color:var(--muted)}.nav a:hover{color:var(--text)}
+main{padding:52px 0 80px}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:18px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.035em;margin:0 0 18px}
+.lead{font-size:19px;color:var(--muted);max-width:720px;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-bottom:34px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--accent2)}
+h2{font-size:26px;letter-spacing:-.02em;margin:44px 0 14px;scroll-margin-top:80px}
+h3{font-size:18px;margin:26px 0 8px}
+p,li{color:#d6dbe1}ul,ol{padding-left:22px}li{margin:7px 0}
+.note{border-left:3px solid var(--accent);background:linear-gradient(90deg,rgba(255,122,69,.1),transparent);padding:14px 18px;border-radius:0 12px 12px 0;margin:22px 0}
+pre{background:#0e1217;border:1px solid var(--line);border-radius:12px;padding:15px 17px;overflow:auto;font:13px/1.6 Consolas,monospace;color:#e8edf2}
+code{font-family:Consolas,monospace;font-size:.92em;background:#171c23;padding:2px 6px;border-radius:6px}
+pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:12px 18px;font-weight:650;font-size:15px;border:1px solid var(--line);color:var(--text);background:#171c23}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#120c08}
+.faq{border:1px solid var(--line);border-radius:14px;padding:4px 20px;background:var(--panel);margin:18px 0}
+.faq summary{cursor:pointer;font-weight:650;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--accent);font-size:20px;line-height:1}
+.faq[open] summary::after{content:"−"}.faq p{margin:0 0 16px;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+footer .links{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:10px}
+@media(max-width:600px){main{padding-top:34px}.meta{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./">Grok Build <span>на русском</span></a><nav><a href="./">Главная</a> · <a href="https://github.com/Aeroflot2021/grok-build-russifier">GitHub</a></nav></div></header>
+<main class="wrap">
+<div class="crumbs"><a href="./">Главная</a> / Инструкция</div>
+<h1>Как русифицировать Grok Build</h1>
+<p class="lead">Пошаговая установка русского интерфейса Grok Build на Windows 10/11. Без замены exe, без патчей ядра и с резервной копией для отката.</p>
+<div class="meta"><span class="tag">Windows 10/11</span><span>Обновлено: 11 декабря 2026</span><span>Чтение: 6 минут</span></div>
+
+<div class="note"><strong>Коротко:</strong> скачайте ZIP из релиза, распакуйте, запустите <code>Запустить.py</code> и нажмите «Установить». Перед изменением файлов приложение будет закрыто, а оригинал сохранён в <code>russifier/backups/</code>.</div>
+
+<h2 id="why">Почему в Grok Build нет русского</h2>
+<p>Grok Build — десктопный клиент на Electron, собранный на базе Cursor. Внутри есть стандартный механизм NLS (National Language Support), но русский пакет не поставляется, а сотни строк интерфейса зашиты в бандлы приложения. Поэтому переключение <code>locale</code> в настройках само по себе ничего не меняет.</p>
+<p>Русификатор решает это в два слоя: подставляет русские NLS-строки и переводит видимый DOM-интерфейс — меню, настройки, чат, диалоги и подсказки.</p>
+
+<h2 id="what">Что переводится</h2>
+<ul>
+<li>меню <em>Файл, Правка, Вид, Переход, Справка</em>;</li>
+<li>чат: поле ввода, подсказки, кнопки, пустые состояния, ошибки;</li>
+<li>настройки: язык, тема, агенты, модели, правила, хуки, MCP, плагины;</li>
+<li>контекстные меню, заголовки диалогов, статусы и уведомления;</li>
+<li>названия разделов и служебные подписи, которые видит пользователь.</li>
+</ul>
+<p>Не переводятся названия моделей, провайдеров, API-ключей, пользовательские названия проектов и содержимое ваших чатов — это данные, а не интерфейс.</p>
+
+<h2 id="req">Что нужно</h2>
+<ul>
+<li>Windows 10 или 11, 64-бит;</li>
+<li>установленный Grok Build (Cursor-based) для текущего пользователя;</li>
+<li>Python 3.10+ в PATH. Если Python нет — установщик подскажет, где скачать;</li>
+<li>права пользователя на папку установки Grok Build. Права администратора обычно не нужны.</li>
+</ul>
+
+<h2 id="steps">Установка за три шага</h2>
+<h3>Шаг 1. Скачайте релиз</h3>
+<p>Откройте <a href="https://github.com/Aeroflot2021/grok-build-russifier/releases/latest">последний релиз</a> и скачайте <code>grok-build-russifier-1.0.0.zip</code> (около 560 КБ). Распакуйте в любую постоянную папку, например <code>C:\Tools\grok-build-russifier</code>.</p>
+<h3>Шаг 2. Запустите установщик</h3>
+<p>Дважды кликните <code>Запустить.py</code> или выполните в терминале:</p>
+<pre><code>python "C:\Tools\grok-build-russifier\Запустить.py"</code></pre>
+<p>В окне приложения нажмите <strong>«Установить русский»</strong>. Установщик сам закроет Grok Build, сделает резервную копию и применит перевод. После установки приложение запустится снова.</p>
+<div class="cta"><a class="btn primary" href="https://github.com/Aeroflot2021/grok-build-russifier/releases/latest">Скачать релиз</a><a class="btn" href="./">Возможности и FAQ</a></div>
+<h3>Шаг 3. Проверьте интерфейс</h3>
+<p>Откройте меню и настройки — подписи должны быть на русском. Заголовок окна меняется на <strong>«Grok Build — Агенты»</strong>. Если интерфейс остался английским, закройте и снова откройте Grok Build: при первом запуске после установки клиенту нужно перечитать файлы.</p>
+
+<h2 id="how">Как это работает</h2>
+<p>Установщик не заменяет <code>Cursor.exe</code> и не трогает системные файлы. Он:</p>
+<ol>
+<li>находит каталог Grok Build по реестру и ярлыкам;</li>
+<li>проверяет версию и делает резервную копию изменяемых файлов в <code>russifier/backups/</code>;</li>
+<li>добавляет в <code>workbench.html</code> один локальный скрипт перевода;</li>
+<li>кладёт русские NLS-строки и DOM-словарь рядом с приложением;</li>
+<li>пересчитывает контрольные суммы ресурсов, чтобы клиент не показал предупреждение о повреждении;</li>
+<li>запускает Grok Build с очищенным окружением.</li>
+</ol>
+<p>Все изменения обратимы. Кнопка <strong>«Восстановить оригинал»</strong> удаляет внедрённый скрипт, возвращает файлы из резервной копии и пересчитывает суммы обратно.</p>
+
+<h2 id="restore">Как вернуть английский</h2>
+<p>Откройте установщик и нажмите <strong>«Восстановить оригинал»</strong>. Приложение будет закрыто, файлы вернутся к состоянию до установки. Резервные копии сохраняются, поэтому операцию можно повторять.</p>
+<p>Если Grok Build обновился и кнопка пишет «версия изменилась», сначала запустите Grok Build один раз, затем повторите установку или восстановление.</p>
+
+<h2 id="safety">Безопасность</h2>
+<ul>
+<li>проект открытый, MIT; исходники установщика лежат в репозитории;</li>
+<li>никакие данные не отправляются в сеть;</li>
+<li>резервная копия создаётся автоматически перед первым изменением;</li>
+<li>после обновления Grok Build translation может слететь — просто запустите установку снова;</li>
+<li>это community-проект, не связанный с xAI или Anysphere.</li>
+</ul>
+
+<h2 id="faq">Частые вопросы</h2>
+<details class="faq"><summary>Это официальный русский язык от xAI?</summary><p>Нет. Это community-русификатор. Официального русского пакета в Grok Build нет.</p></details>
+<details class="faq"><summary>Нужны права администратора?</summary><p>Обычно нет. Если Grok Build установлен в <code>Program Files</code> и папка защищена, установщик предложит перезапуск с правами администратора.</p></details>
+<details class="faq"><summary>Перевод сломает обновления?</summary><p>Нет. Обновление Grok Build может перезаписать ресурсы и вернуть английский. После обновления запустите установку снова.</p></details>
+<details class="faq"><summary>Можно ли вернуть всё назад?</summary><p>Да, кнопкой «Восстановить оригинал». Перед изменением создаётся резервная копия.</p></details>
+<details class="faq"><summary>Почему антивирус молчит, а SmartScreen предупреждает?</summary><p>ZIP не подписан платным сертификатом. SmartScreen предупреждает о новых файлах; исходный код открыт, хэш релиза указан на GitHub.</p></details>
+
+<h2 id="links">Ссылки</h2>
+<ul>
+<li><a href="https://github.com/Aeroflot2021/grok-build-russifier">Исходный код и релизы</a></li>
+<li><a href="https://github.com/Aeroflot2021/grok-build-russifier/blob/main/README.md">README с техническими деталями</a></li>
+<li><a href="./">Главная страница проекта</a></li>
+</ul>
+</main>
+<footer><div class="wrap"><div class="links"><a href="./">Главная</a><a href="https://github.com/Aeroflot2021/grok-build-russifier">GitHub</a><a href="https://github.com/Aeroflot2021/grok-build-russifier/releases/latest">Скачать</a><a href="https://github.com/Aeroflot2021/grok-build-russifier/blob/main/LICENSE">MIT</a></div><div>Community-проект. Не связан с xAI, Anysphere или Cursor.</div></div></footer>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"Как русифицировать Grok Build","description":"Пошаговая установка русского интерфейса Grok Build на Windows 10/11.","totalTime":"PT5M","tool":[{"@type":"HowToTool","name":"Grok Build Russifier"},{"@type":"HowToTool","name":"Python 3.10+"}],"step":[{"@type":"HowToStep","name":"Скачайте релиз","text":"Скачайте ZIP последнего релиза и распакуйте в постоянную папку.","url":"https://aeroflot2021.github.io/grok-build-russifier/kak-rusifitsirovat-grok-build.html#steps"},{"@type":"HowToStep","name":"Запустите установщик","text":"Запустите Запустить.py и нажмите «Установить русский».","url":"https://aeroflot2021.github.io/grok-build-russifier/kak-rusifitsirovat-grok-build.html#steps"},{"@type":"HowToStep","name":"Проверьте интерфейс","text":"Откройте меню и настройки. При необходимости перезапустите Grok Build.","url":"https://aeroflot2021.github.io/grok-build-russifier/kak-rusifitsirovat-grok-build.html#steps"}]}
+</script>
+</body>
+</html>

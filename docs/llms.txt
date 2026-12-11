@@ -1,0 +1,41 @@
+# Grok Build Russifier
+
+> Community, MIT-licensed Russian UI localization for the Grok Build desktop client (Cursor-based Electron app) on Windows 10/11. The installer is written in Python, keeps a backup, and restores the original interface in one click.
+
+Canonical: https://aeroflot2021.github.io/grok-build-russifier/
+Repository: https://github.com/Aeroflot2021/grok-build-russifier
+Latest release: https://github.com/Aeroflot2021/grok-build-russifier/releases/latest
+License: MIT
+
+## What it does
+
+- Translates the Grok Build interface into Russian: menus, chat, settings, dialogs, hints, and notifications.
+- Applies two layers: NLS message dictionaries and runtime DOM translation.
+- Recomputes resource checksums so the client does not show a "corrupted installation" warning.
+- Creates a backup before modifying files and restores the original UI in one click.
+- Does not replace Cursor.exe, does not touch system files, and sends no data over the network.
+
+## Requirements
+
+- Windows 10 or 11, 64-bit.
+- Grok Build installed for the current user.
+- Python 3.10+ in PATH.
+
+## Install
+
+1. Download `grok-build-russifier-1.0.0.zip` from the latest release.
+2. Unpack it into a permanent folder.
+3. Run `python "C:\Tools\grok-build-russifier\Запустить.py"`.
+4. Press "Установить русский" in the app.
+
+## How it works
+
+The installer finds the Grok Build resources, backs up the files, injects a local translation script into `workbench.html`, installs Russian NLS strings and a DOM dictionary, updates the checksums of the modified resources, and launches the app with a clean environment. The restore button reverses all changes.
+
+## Compatibility
+
+Tested with Grok Build 3.34.8. After a Grok Build update, run the installer again. The project is not affiliated with xAI, Anysphere, or Cursor.
+
+## Guide
+
+https://aeroflot2021.github.io/grok-build-russifier/kak-rusifitsirovat-grok-build.html

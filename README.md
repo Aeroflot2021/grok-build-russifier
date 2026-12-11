@@ -6,7 +6,7 @@
 
 ![Grok Build на русском](docs/og.png)
 
-**[Сайт проекта →](https://aeroflot2021.github.io/grok-build-russifier/)** · **[Скачать v1.0.0](https://github.com/Aeroflot2021/grok-build-russifier/releases/tag/v1.0.0)**
+**[Сайт проекта →](https://aeroflot2021.github.io/grok-build-russifier/)** · **[Инструкция](https://aeroflot2021.github.io/grok-build-russifier/kak-rusifitsirovat-grok-build.html)** · **[Скачать v1.0.0](https://github.com/Aeroflot2021/grok-build-russifier/releases/tag/v1.0.0)**
 
 Полная русификация интерфейса **Grok Build** — приложения на базе Cursor от xAI.
 
