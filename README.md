@@ -4,6 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-blue)
 
+![Grok Build на русском](docs/og.png)
+
 **[Сайт проекта →](https://aeroflot2021.github.io/grok-build-russifier/)** · **[Скачать v1.0.0](https://github.com/Aeroflot2021/grok-build-russifier/releases/tag/v1.0.0)**
 
 Полная русификация интерфейса **Grok Build** — приложения на базе Cursor от xAI.
